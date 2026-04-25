@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- saved from url=(0045)file:///C:/Users/sasak/Downloads/index_2.html -->
-<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ブリュレクレープ レジ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="./フェンシング部クレープ_files/css2" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FAFAF8;
@@ -178,7 +178,7 @@
       </ol>
     </div>
 
-    <input class="setup-input" type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/...">
+    <input class="setup-input" type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/..." />
     <button class="setup-btn" onclick="connectScript()">接続する</button>
     <p class="setup-note">URLはこの端末のブラウザにのみ保存されます。<br>全員が同じURLを入力する必要があります。</p>
   </div>
@@ -219,7 +219,7 @@
           </div>
           <div class="change-line" id="changeLbl"></div>
         </div>
-        <button class="charge-btn" id="chargeBtn" onclick="openModal()" disabled="">会　計　す　る</button>
+        <button class="charge-btn" id="chargeBtn" onclick="openModal()" disabled>会　計　す　る</button>
       </div>
 
       <div id="screenStats" class="screen">
@@ -258,12 +258,12 @@
     </div>
 
     <div class="nav-bar">
-      <button class="nav-btn active" id="nav-sell" onclick="showScreen(&#39;sell&#39;)">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+      <button class="nav-btn active" id="nav-sell" onclick="showScreen('sell')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         レジ
       </button>
-      <button class="nav-btn" id="nav-stats" onclick="showScreen(&#39;stats&#39;)">
-        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <button class="nav-btn" id="nav-stats" onclick="showScreen('stats')">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         集計
       </button>
     </div>
@@ -321,20 +321,49 @@ function showSetup() {
   document.getElementById('scriptUrlInput').value = SCRIPT_URL;
 }
 
-// ---- API通信 ----
-async function callAPI(params) {
-  const url = SCRIPT_URL + '?' + new URLSearchParams(params);
-  const res = await fetch(url, { redirect: 'follow' });
-  return res.json();
+// ---- API通信（JSONP方式でCORSを回避）----
+let _jsonpCallbackId = 0;
+
+function callAPI(params) {
+  return new Promise((resolve, reject) => {
+    const cbName = '_cb' + (++_jsonpCallbackId);
+    const timeout = setTimeout(() => {
+      delete window[cbName];
+      reject(new Error('timeout'));
+    }, 15000);
+    window[cbName] = (data) => {
+      clearTimeout(timeout);
+      delete window[cbName];
+      resolve(data);
+    };
+    const url = SCRIPT_URL + '?' + new URLSearchParams({...params, callback: cbName});
+    const script = document.createElement('script');
+    script.src = url;
+    script.onerror = () => { clearTimeout(timeout); delete window[cbName]; reject(new Error('script error')); };
+    document.head.appendChild(script);
+    setTimeout(() => script.remove(), 20000);
+  });
 }
 
-async function callAPIPost(body) {
-  const res = await fetch(SCRIPT_URL, {
-    method: 'POST',
-    body: JSON.stringify(body),
-    redirect: 'follow'
+function callAPIPost(body) {
+  return new Promise((resolve, reject) => {
+    const cbName = '_cb' + (++_jsonpCallbackId);
+    const timeout = setTimeout(() => {
+      delete window[cbName];
+      reject(new Error('timeout'));
+    }, 15000);
+    window[cbName] = (data) => {
+      clearTimeout(timeout);
+      delete window[cbName];
+      resolve(data);
+    };
+    const url = SCRIPT_URL + '?' + new URLSearchParams({callback: cbName});
+    const script = document.createElement('script');
+    script.src = url + '&body=' + encodeURIComponent(JSON.stringify(body));
+    script.onerror = () => { clearTimeout(timeout); delete window[cbName]; reject(new Error('script error')); };
+    document.head.appendChild(script);
+    setTimeout(() => script.remove(), 20000);
   });
-  return res.json();
 }
 
 async function fetchData(showLoading) {
@@ -576,6 +605,5 @@ document.getElementById('modalOverlay').addEventListener('click', function(e) {
 
 init();
 </script>
-
-
-</body></html>
+</body>
+</html>
