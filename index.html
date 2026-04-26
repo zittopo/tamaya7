@@ -8,183 +8,184 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAFAF8;
-    --surface: #FFFFFF;
-    --surface2: #F4F3EF;
-    --border: rgba(0,0,0,0.08);
-    --border2: rgba(0,0,0,0.14);
-    --text: #1A1A18;
-    --text2: #6B6B67;
-    --text3: #A0A09C;
-    --amber: #C97D10;
-    --amber-bg: #FEF3E0;
-    --amber-text: #7A4A06;
-    --blue: #1A5FA8;
-    --blue-bg: #E8F1FB;
-    --green: #2E7D4F;
-    --green-bg: #E6F4EC;
-    --red: #C0392B;
-    --red-bg: #FDECEA;
-    --coral-bg: #FAECE7;
-    --coral-text: #7A2A14;
-    --matcha-bg: #EBF4E8;
-    --matcha-text: #2D5A1E;
-    --radius: 12px;
-    --radius-sm: 8px;
-    --font: 'Noto Sans JP', sans-serif;
+    --bg:#FAFAF8; --surface:#FFFFFF; --surface2:#F4F3EF;
+    --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.14);
+    --text:#1A1A18; --text2:#6B6B67; --text3:#A0A09C;
+    --amber:#C97D10; --amber-bg:#FEF3E0; --amber-text:#7A4A06;
+    --blue:#1A5FA8; --blue-bg:#E8F1FB;
+    --green:#2E7D4F; --green-bg:#E6F4EC;
+    --red:#C0392B; --red-bg:#FDECEA;
+    --coral-bg:#FAECE7; --coral-text:#7A2A14;
+    --matcha-bg:#EBF4E8; --matcha-text:#2D5A1E;
+    --radius:12px; --radius-sm:8px;
+    --font:'Noto Sans JP',sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; background: var(--bg); font-family: var(--font); color: var(--text); }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--bg);font-family:var(--font);color:var(--text)}
+  #app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
 
-  #app { max-width: 430px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
-
-  /* Setup screen */
-  #setupScreen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 32px 24px; text-align: center; }
-  #setupScreen h1 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-  #setupScreen p { font-size: 14px; color: var(--text2); margin-bottom: 24px; line-height: 1.7; }
-  .setup-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border2); border-radius: var(--radius); font-size: 13px; font-family: var(--font); background: var(--surface); color: var(--text); outline: none; margin-bottom: 10px; }
-  .setup-input:focus { border-color: var(--amber); }
-  .setup-btn { width: 100%; padding: 14px; border: none; border-radius: var(--radius); background: var(--amber); color: #fff; font-size: 15px; font-weight: 700; font-family: var(--font); cursor: pointer; }
-  .setup-note { font-size: 12px; color: var(--text3); margin-top: 12px; line-height: 1.6; }
-  .setup-step { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; width: 100%; }
-  .setup-step h3 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
-  .setup-step ol { padding-left: 18px; }
-  .setup-step li { font-size: 12px; color: var(--text2); margin-bottom: 5px; line-height: 1.6; }
-  .setup-step code { background: var(--surface2); padding: 1px 5px; border-radius: 4px; font-size: 11px; color: var(--amber-text); }
+  /* Setup */
+  #setupScreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:32px 24px;text-align:center}
+  #setupScreen h1{font-size:20px;font-weight:700;margin-bottom:8px}
+  #setupScreen p{font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.7}
+  .setup-input{width:100%;padding:12px 14px;border:1.5px solid var(--border2);border-radius:var(--radius);font-size:13px;font-family:var(--font);background:var(--surface);color:var(--text);outline:none;margin-bottom:10px}
+  .setup-input:focus{border-color:var(--amber)}
+  .setup-btn{width:100%;padding:14px;border:none;border-radius:var(--radius);background:var(--amber);color:#fff;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer}
+  .setup-note{font-size:12px;color:var(--text3);margin-top:12px;line-height:1.6}
+  .setup-step{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;width:100%}
+  .setup-step h3{font-size:13px;font-weight:700;margin-bottom:8px}
+  .setup-step ol{padding-left:18px}
+  .setup-step li{font-size:12px;color:var(--text2);margin-bottom:5px;line-height:1.6}
+  .setup-step code{background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--amber-text)}
 
   /* Topbar */
-  .topbar { background: var(--surface); border-bottom: 0.5px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
-  .topbar-left h1 { font-size: 16px; font-weight: 700; }
-  .topbar-left p { font-size: 11px; color: var(--text3); margin-top: 1px; display: flex; align-items: center; gap: 4px; }
-  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; transition: background 0.3s; }
-  .sync-dot.off { background: var(--red); }
-  .sync-dot.loading { background: var(--amber); animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  .day-toggle { display: flex; background: var(--surface2); border-radius: 8px; padding: 2px; gap: 2px; }
-  .day-btn { padding: 5px 12px; border: none; border-radius: 6px; background: none; font-size: 12px; font-family: var(--font); cursor: pointer; color: var(--text2); font-weight: 500; transition: all 0.15s; }
-  .day-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .topbar{background:var(--surface);border-bottom:0.5px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+  .topbar-left h1{font-size:16px;font-weight:700}
+  .topbar-left p{font-size:11px;color:var(--text3);margin-top:1px;display:flex;align-items:center;gap:4px}
+  .sync-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;transition:background .3s}
+  .sync-dot.off{background:var(--red)}
+  .sync-dot.loading{background:var(--amber);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .day-toggle{display:flex;background:var(--surface2);border-radius:8px;padding:2px;gap:2px}
+  .day-btn{padding:5px 12px;border:none;border-radius:6px;background:none;font-size:12px;font-family:var(--font);cursor:pointer;color:var(--text2);font-weight:500;transition:all .15s}
+  .day-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 
-  .content { flex: 1; padding: 12px 14px; overflow-y: auto; padding-bottom: 16px; }
+  .content{flex:1;padding:12px 14px;overflow-y:auto;padding-bottom:16px}
 
   /* Price tabs */
-  .price-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-  .price-tab { flex: 1; padding: 9px 4px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--surface); font-size: 13px; font-family: var(--font); cursor: pointer; color: var(--text2); font-weight: 500; transition: all 0.15s; }
-  .price-tab.active { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber); font-weight: 700; }
+  .price-tabs{display:flex;gap:6px;margin-bottom:14px}
+  .price-tab{flex:1;padding:9px 4px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);font-size:13px;font-family:var(--font);cursor:pointer;color:var(--text2);font-weight:500;transition:all .15s}
+  .price-tab.active{background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber);font-weight:700}
 
-  /* Flavor buttons */
-  .flavor-btn { width: 100%; padding: 14px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font); color: var(--text); transition: all 0.1s; }
-  .flavor-btn:active { transform: scale(0.98); background: var(--surface2); }
-  .flavor-btn:disabled { opacity: 0.38; cursor: not-allowed; }
-  .flavor-left { display: flex; align-items: center; gap: 10px; }
-  .flavor-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-  .flavor-icon.v { background: var(--blue-bg); }
-  .flavor-icon.c { background: var(--coral-bg); }
-  .flavor-icon.m { background: var(--matcha-bg); }
-  .flavor-name { font-size: 15px; font-weight: 500; }
-  .stock-text { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  /* Flavor */
+  .flavor-btn{width:100%;padding:14px;margin-bottom:8px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--font);color:var(--text);transition:all .1s}
+  .flavor-btn:active{transform:scale(.98);background:var(--surface2)}
+  .flavor-btn:disabled{opacity:.38;cursor:not-allowed}
+  .flavor-left{display:flex;align-items:center;gap:10px}
+  .flavor-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .flavor-icon.v{background:var(--blue-bg)}
+  .flavor-icon.c{background:var(--coral-bg)}
+  .flavor-icon.m{background:var(--matcha-bg)}
+  .flavor-name{font-size:15px;font-weight:500}
+  .stock-text{font-size:11px;color:var(--text3);margin-top:1px}
 
   /* Order */
-  .order-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 14px; margin-bottom: 12px; }
-  .order-empty { padding: 16px 0; text-align: center; font-size: 13px; color: var(--text3); }
-  .order-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
-  .order-item:last-child { border-bottom: none; }
-  .order-item-left { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
-  .qty-ctrl { display: flex; align-items: center; gap: 10px; }
-  .qty-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border2); background: var(--surface2); cursor: pointer; font-size: 18px; font-family: var(--font); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: 700; transition: all 0.1s; }
-  .qty-btn:active { transform: scale(0.9); }
-  .qty-num { font-size: 15px; font-weight: 700; min-width: 22px; text-align: center; }
-  .item-price { font-size: 13px; color: var(--text2); min-width: 56px; text-align: right; }
-  .total-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 8px; border-top: 1.5px solid var(--border); }
-  .total-label { font-size: 15px; color: var(--text2); }
-  .total-amount { font-size: 26px; font-weight: 700; }
+  .order-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 14px;margin-bottom:12px}
+  .order-empty{padding:16px 0;text-align:center;font-size:13px;color:var(--text3)}
+  .order-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:.5px solid var(--border)}
+  .order-item:last-child{border-bottom:none}
+  .order-item-left{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+  .qty-ctrl{display:flex;align-items:center;gap:10px}
+  .qty-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);cursor:pointer;font-size:18px;font-family:var(--font);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:700;transition:all .1s}
+  .qty-btn:active{transform:scale(.9)}
+  .qty-num{font-size:15px;font-weight:700;min-width:22px;text-align:center}
+  .item-price{font-size:13px;color:var(--text2);min-width:56px;text-align:right}
+  .total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;border-top:1.5px solid var(--border)}
+  .total-label{font-size:15px;color:var(--text2)}
+  .total-amount{font-size:26px;font-weight:700}
 
-  /* Cash */
-  .cash-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
-  .cash-row { display: flex; align-items: center; gap: 8px; }
-  .cash-label { font-size: 13px; color: var(--text2); white-space: nowrap; }
-  .cash-input { flex: 1; padding: 9px 12px; border: 1px solid var(--border2); border-radius: var(--radius-sm); font-size: 16px; font-family: var(--font); background: var(--surface2); color: var(--text); outline: none; }
-  .cash-input:focus { border-color: var(--amber); }
-  .cash-unit { font-size: 13px; color: var(--text2); }
-  .change-line { font-size: 13px; margin-top: 8px; min-height: 18px; font-weight: 500; }
-  .charge-btn { width: 100%; padding: 16px; border: none; border-radius: var(--radius); background: var(--amber); color: #fff; font-size: 16px; font-weight: 700; font-family: var(--font); cursor: pointer; letter-spacing: 1px; transition: all 0.15s; }
-  .charge-btn:active { transform: scale(0.98); opacity: 0.9; }
-  .charge-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+  /* Buttons */
+  .btn-row{display:flex;gap:8px;margin-bottom:0}
+  .charge-btn{flex:2;padding:16px;border:none;border-radius:var(--radius);background:var(--amber);color:#fff;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all .15s}
+  .charge-btn:active{transform:scale(.98);opacity:.9}
+  .charge-btn:disabled{opacity:.32;cursor:not-allowed}
+  .defer-btn{flex:1;padding:16px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text2);font-size:14px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all .15s}
+  .defer-btn:active{transform:scale(.98)}
+  .defer-btn:disabled{opacity:.32;cursor:not-allowed}
 
   /* Stats */
-  .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-  .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 12px; }
-  .metric-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
-  .metric-value { font-size: 22px; font-weight: 700; }
-  .flavor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .flavor-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 8px; text-align: center; }
-  .flavor-stat-val { font-size: 22px; font-weight: 700; }
-  .flavor-stat-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
-  .log-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 4px 14px; margin-bottom: 12px; }
-  .log-header { padding: 10px 0 8px; font-size: 13px; font-weight: 500; color: var(--text2); border-bottom: 0.5px solid var(--border); }
-  .log-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 12px; color: var(--text2); gap: 8px; }
-  .log-item:last-child { border-bottom: none; }
-  .log-time { color: var(--text3); min-width: 36px; flex-shrink: 0; }
-  .log-desc { flex: 1; }
-  .log-price { font-weight: 700; color: var(--text); white-space: nowrap; }
-  .refresh-btn { width: 100%; padding: 12px; border: 1px solid var(--border2); border-radius: var(--radius); background: var(--surface); font-size: 14px; font-family: var(--font); cursor: pointer; color: var(--text2); font-weight: 500; margin-bottom: 12px; }
-  .settings-link { text-align: center; font-size: 12px; color: var(--text3); cursor: pointer; padding: 8px; }
+  .metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 12px}
+  .metric-label{font-size:11px;color:var(--text3);margin-bottom:4px}
+  .metric-value{font-size:22px;font-weight:700}
+  .flavor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .flavor-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 8px;text-align:center}
+  .flavor-stat-val{font-size:22px;font-weight:700}
+  .flavor-stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+
+  /* Log card */
+  .log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 14px;margin-bottom:12px}
+  .log-header{padding:10px 0 8px;font-size:13px;font-weight:500;color:var(--text2);border-bottom:.5px solid var(--border)}
+  .log-item{display:flex;align-items:center;padding:8px 0;border-bottom:.5px solid var(--border);font-size:12px;color:var(--text2);gap:8px}
+  .log-item:last-child{border-bottom:none}
+  .log-time{color:var(--text3);min-width:36px;flex-shrink:0}
+  .log-desc{flex:1}
+  .log-price{font-weight:700;color:var(--text);white-space:nowrap}
+  .log-del{width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);background:none;cursor:pointer;font-size:14px;color:var(--text3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .log-del:active{background:var(--red-bg);color:var(--red)}
+
+  /* Deferred */
+  .section-title{font-size:13px;font-weight:500;color:var(--text2);margin-bottom:8px;margin-top:4px}
+  .defer-item{background:var(--surface);border:1px solid var(--amber-bg);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .defer-info{flex:1}
+  .defer-name{font-size:14px;font-weight:700}
+  .defer-detail{font-size:12px;color:var(--text3);margin-top:2px}
+  .defer-amount{font-size:15px;font-weight:700;color:var(--amber-text);white-space:nowrap}
+  .defer-actions{display:flex;gap:6px;flex-shrink:0}
+  .defer-pay-btn{padding:6px 12px;border:none;border-radius:var(--radius-sm);background:var(--green-bg);color:var(--green);font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer}
+  .defer-del-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:none;cursor:pointer;font-size:14px;color:var(--text3);display:flex;align-items:center;justify-content:center}
+  .defer-del-btn:active{background:var(--red-bg);color:var(--red)}
+  .defer-empty{text-align:center;font-size:13px;color:var(--text3);padding:16px 0}
+
+  .refresh-btn{width:100%;padding:12px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);font-size:14px;font-family:var(--font);cursor:pointer;color:var(--text2);font-weight:500;margin-bottom:12px}
+  .settings-link{text-align:center;font-size:12px;color:var(--text3);cursor:pointer;padding:8px}
 
   /* Modal */
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: flex-end; justify-content: center; }
-  .modal-overlay.show { display: flex; }
-  .modal-box { background: var(--surface); border-radius: 20px 20px 0 0; padding: 24px 20px 36px; width: 100%; max-width: 430px; }
-  .modal-handle { width: 36px; height: 4px; background: var(--border2); border-radius: 2px; margin: 0 auto 20px; }
-  .modal-title { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
-  .modal-items { font-size: 14px; color: var(--text2); text-align: center; margin-bottom: 4px; }
-  .modal-total { font-size: 38px; font-weight: 700; text-align: center; margin: 14px 0; }
-  .modal-change { font-size: 14px; color: var(--text2); text-align: center; margin-bottom: 20px; min-height: 20px; }
-  .modal-btns { display: flex; gap: 10px; }
-  .modal-confirm { flex: 2; padding: 15px; background: var(--green); color: #fff; border: none; border-radius: var(--radius); font-size: 16px; font-weight: 700; font-family: var(--font); cursor: pointer; }
-  .modal-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
-  .modal-cancel { flex: 1; padding: 15px; background: var(--surface2); color: var(--text2); border: 1px solid var(--border2); border-radius: var(--radius); font-size: 15px; font-family: var(--font); cursor: pointer; }
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-end;justify-content:center}
+  .modal-overlay.show{display:flex}
+  .modal-box{background:var(--surface);border-radius:20px 20px 0 0;padding:24px 20px 36px;width:100%;max-width:430px}
+  .modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 20px}
+  .modal-title{font-size:16px;font-weight:700;text-align:center;margin-bottom:6px}
+  .modal-items{font-size:14px;color:var(--text2);text-align:center;margin-bottom:4px}
+  .modal-total{font-size:38px;font-weight:700;text-align:center;margin:14px 0}
+  .modal-sub{font-size:13px;color:var(--text2);text-align:center;margin-bottom:16px}
+  .modal-input{width:100%;padding:11px 14px;border:1.5px solid var(--border2);border-radius:var(--radius);font-size:16px;font-family:var(--font);background:var(--surface2);color:var(--text);outline:none;margin-bottom:16px;text-align:center}
+  .modal-input:focus{border-color:var(--amber)}
+  .modal-btns{display:flex;gap:10px}
+  .modal-confirm{flex:2;padding:15px;background:var(--green);color:#fff;border:none;border-radius:var(--radius);font-size:16px;font-weight:700;font-family:var(--font);cursor:pointer}
+  .modal-confirm:disabled{opacity:.5;cursor:not-allowed}
+  .modal-cancel{flex:1;padding:15px;background:var(--surface2);color:var(--text2);border:1px solid var(--border2);border-radius:var(--radius);font-size:15px;font-family:var(--font);cursor:pointer}
 
   /* Nav */
-  .nav-bar { background: var(--surface); border-top: 0.5px solid var(--border); display: flex; padding: 8px 0 max(8px, env(safe-area-inset-bottom)); position: sticky; bottom: 0; }
-  .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; background: none; border: none; cursor: pointer; font-size: 10px; font-family: var(--font); color: var(--text3); font-weight: 500; }
-  .nav-btn.active { color: var(--amber); }
-  .nav-icon { width: 22px; height: 22px; }
-  .screen { display: none; }
-  .screen.active { display: block; }
+  .nav-bar{background:var(--surface);border-top:.5px solid var(--border);display:flex;padding:8px 0 max(8px,env(safe-area-inset-bottom));position:sticky;bottom:0}
+  .nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;background:none;border:none;cursor:pointer;font-size:10px;font-family:var(--font);color:var(--text3);font-weight:500}
+  .nav-btn.active{color:var(--amber)}
+  .nav-icon{width:22px;height:22px}
+  .screen{display:none}
+  .screen.active{display:block}
+  .badge{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;border-radius:99px;font-size:9px;font-weight:700;min-width:15px;height:15px;padding:0 3px;position:relative;top:-2px;margin-left:2px}
 
   /* Toast */
-  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 13px; z-index: 200; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; }
-  .toast.show { opacity: 1; }
+  .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div id="app">
 
-  <!-- セットアップ画面 -->
+  <!-- セットアップ -->
   <div id="setupScreen">
     <div style="font-size:40px;margin-bottom:12px">🍮</div>
     <h1>ブリュレクレープ レジ</h1>
     <p>Googleスプレッドシートと連携して<br>全員でリアルタイムに売上を共有できます</p>
-
     <div class="setup-step">
       <h3>⚙️ Apps Script の設置手順</h3>
       <ol>
         <li>Googleスプレッドシートを<strong>新規作成</strong></li>
-        <li>メニュー「拡張機能」→「Apps Script」を開く</li>
-        <li>配布した <code>apps_script.gs</code> の内容を貼り付けて保存</li>
+        <li>「拡張機能」→「Apps Script」を開く</li>
+        <li>配布した <code>apps_script.gs</code> を貼り付けて保存</li>
         <li>「デプロイ」→「新しいデプロイ」→ 種類：<code>ウェブアプリ</code></li>
-        <li>実行ユーザー：<code>自分</code>、アクセス：<code>全員</code> に設定</li>
-        <li>「デプロイ」→ アクセスを承認 → 発行されたURLをコピー</li>
-        <li>↓のフォームにURLを貼り付けて「接続する」</li>
+        <li>実行ユーザー：<code>自分</code>、アクセス：<code>全員</code></li>
+        <li>「デプロイ」→ 承認 → URLをコピー</li>
       </ol>
     </div>
-
-    <input class="setup-input" type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/..." />
+    <input class="setup-input" type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/...">
     <button class="setup-btn" onclick="connectScript()">接続する</button>
     <p class="setup-note">URLはこの端末のブラウザにのみ保存されます。<br>全員が同じURLを入力する必要があります。</p>
   </div>
 
-  <!-- メイン画面 -->
-  <div id="mainApp" style="display:none;flex:1;display:none;flex-direction:column">
+  <!-- メイン -->
+  <div id="mainApp" style="display:none;flex-direction:column;flex:1">
     <div class="topbar">
       <div class="topbar-left">
         <h1>ブリュレクレープ</h1>
@@ -197,6 +198,7 @@
     </div>
 
     <div class="content">
+      <!-- レジ画面 -->
       <div id="screenSell" class="screen active">
         <div class="price-tabs">
           <button class="price-tab active" onclick="setPrice(700,this)">700円</button>
@@ -211,17 +213,13 @@
             <span class="total-amount" id="totalDisp">¥0</span>
           </div>
         </div>
-        <div class="cash-section">
-          <div class="cash-row">
-            <span class="cash-label">受取金額</span>
-            <input class="cash-input" type="number" id="cashIn" placeholder="例: 1000" min="0" step="100" oninput="calcChange()" inputmode="numeric">
-            <span class="cash-unit">円</span>
-          </div>
-          <div class="change-line" id="changeLbl"></div>
+        <div class="btn-row">
+          <button class="charge-btn" id="chargeBtn" onclick="openSaleModal()" disabled>会　計</button>
+          <button class="defer-btn" id="deferBtn" onclick="openDeferModal()" disabled>後払い</button>
         </div>
-        <button class="charge-btn" id="chargeBtn" onclick="openModal()" disabled>会　計　す　る</button>
       </div>
 
+      <!-- 集計画面 -->
       <div id="screenStats" class="screen">
         <div class="metrics-grid">
           <div class="metric-card"><div class="metric-label">販売数（本日）</div><div class="metric-value" id="sSold">—</div></div>
@@ -234,25 +232,47 @@
           <div class="flavor-stat"><div class="flavor-stat-val" style="color:var(--coral-text)" id="fC">—</div><div class="flavor-stat-lbl">チョコ</div></div>
           <div class="flavor-stat"><div class="flavor-stat-val" style="color:var(--matcha-text)" id="fM">—</div><div class="flavor-stat-lbl">抹茶</div></div>
         </div>
-        <div class="log-card">
+
+        <!-- 後払い一覧 -->
+        <div class="section-title">💸 後払い未回収 <span class="badge" id="deferBadge" style="display:none">0</span></div>
+        <div id="deferList"><div class="defer-empty">後払いはありません</div></div>
+
+        <!-- 販売履歴 -->
+        <div class="log-card" style="margin-top:12px">
           <div class="log-header">販売履歴（本日）</div>
           <div id="logList"><div style="padding:14px 0;text-align:center;font-size:13px;color:var(--text3)">読み込み中...</div></div>
         </div>
-        <button class="refresh-btn" onclick="fetchData(true)">最新データに更新</button>
+        <button class="refresh-btn" onclick="fetchData()">最新データに更新</button>
         <div class="settings-link" onclick="showSetup()">⚙ 接続URLを変更する</div>
       </div>
     </div>
 
-    <div id="modalOverlay" class="modal-overlay">
+    <!-- 会計モーダル -->
+    <div id="saleModal" class="modal-overlay">
       <div class="modal-box">
         <div class="modal-handle"></div>
         <div class="modal-title">会計確認</div>
-        <div class="modal-items" id="modalItems"></div>
-        <div class="modal-total" id="modalTotal"></div>
-        <div class="modal-change" id="modalChange"></div>
+        <div class="modal-items" id="saleModalItems"></div>
+        <div class="modal-total" id="saleModalTotal"></div>
         <div class="modal-btns">
-          <button class="modal-confirm" id="modalConfirmBtn" onclick="confirmSale()">確　定</button>
-          <button class="modal-cancel" onclick="closeModal()">戻る</button>
+          <button class="modal-confirm" id="saleConfirmBtn" onclick="confirmSale()">確　定</button>
+          <button class="modal-cancel" onclick="closeAllModals()">戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 後払いモーダル -->
+    <div id="deferModal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-handle"></div>
+        <div class="modal-title">後払い登録</div>
+        <div class="modal-items" id="deferModalItems"></div>
+        <div class="modal-total" id="deferModalTotal"></div>
+        <div class="modal-sub">名前を入力してください</div>
+        <input class="modal-input" type="text" id="deferNameInput" placeholder="例：山田くん" maxlength="20">
+        <div class="modal-btns">
+          <button class="modal-confirm" id="deferConfirmBtn" onclick="confirmDefer()">登　録</button>
+          <button class="modal-cancel" onclick="closeAllModals()">戻る</button>
         </div>
       </div>
     </div>
@@ -286,26 +306,21 @@ let order = {};
 let currentDay = 1;
 let remoteData = null;
 let isSaving = false;
+let _jsonpId = 0;
 
 // ---- 初期化 ----
 function init() {
   SCRIPT_URL = localStorage.getItem('pos_script_url') || '';
-  if (SCRIPT_URL) {
-    showMain();
-    fetchData(true);
-  }
+  if (SCRIPT_URL) { showMain(); fetchData(); }
 }
 
 function connectScript() {
   const url = document.getElementById('scriptUrlInput').value.trim();
-  if (!url.startsWith('https://script.google.com')) {
-    showToast('URLが正しくありません');
-    return;
-  }
+  if (!url.startsWith('https://script.google.com')) { showToast('URLが正しくありません'); return; }
   localStorage.setItem('pos_script_url', url);
   SCRIPT_URL = url;
   showMain();
-  fetchData(true);
+  fetchData();
 }
 
 function showMain() {
@@ -321,63 +336,37 @@ function showSetup() {
   document.getElementById('scriptUrlInput').value = SCRIPT_URL;
 }
 
-// ---- API通信（JSONP方式でCORSを回避）----
-let _jsonpCallbackId = 0;
-
+// ---- JSONP通信 ----
 function callAPI(params) {
   return new Promise((resolve, reject) => {
-    const cbName = '_cb' + (++_jsonpCallbackId);
-    const timeout = setTimeout(() => {
-      delete window[cbName];
-      reject(new Error('timeout'));
-    }, 15000);
-    window[cbName] = (data) => {
-      clearTimeout(timeout);
-      delete window[cbName];
-      resolve(data);
-    };
-    const url = SCRIPT_URL + '?' + new URLSearchParams({...params, callback: cbName});
-    const script = document.createElement('script');
-    script.src = url;
-    script.onerror = () => { clearTimeout(timeout); delete window[cbName]; reject(new Error('script error')); };
-    document.head.appendChild(script);
-    setTimeout(() => script.remove(), 20000);
+    const cb = '_cb' + (++_jsonpId);
+    const t = setTimeout(() => { delete window[cb]; reject(new Error('timeout')); }, 20000);
+    window[cb] = d => { clearTimeout(t); delete window[cb]; resolve(d); };
+    const s = document.createElement('script');
+    s.src = SCRIPT_URL + '?' + new URLSearchParams({...params, callback: cb});
+    s.onerror = () => { clearTimeout(t); delete window[cb]; reject(new Error('load error')); };
+    document.head.appendChild(s);
+    setTimeout(() => { try { s.remove(); } catch(e){} }, 25000);
   });
 }
 
-function callAPIPost(body) {
-  return new Promise((resolve, reject) => {
-    const cbName = '_cb' + (++_jsonpCallbackId);
-    const timeout = setTimeout(() => {
-      delete window[cbName];
-      reject(new Error('timeout'));
-    }, 15000);
-    window[cbName] = (data) => {
-      clearTimeout(timeout);
-      delete window[cbName];
-      resolve(data);
-    };
-    const url = SCRIPT_URL + '?' + new URLSearchParams({callback: cbName});
-    const script = document.createElement('script');
-    script.src = url + '&body=' + encodeURIComponent(JSON.stringify(body));
-    script.onerror = () => { clearTimeout(timeout); delete window[cbName]; reject(new Error('script error')); };
-    document.head.appendChild(script);
-    setTimeout(() => script.remove(), 20000);
-  });
+function callAPIWithBody(body) {
+  return callAPI({ body: JSON.stringify(body) });
 }
 
-async function fetchData(showLoading) {
+// ---- データ取得 ----
+async function fetchData() {
   setSyncStatus('loading', '更新中...');
   try {
-    const result = await callAPI({ action: 'getData' });
-    if (result.ok) {
-      remoteData = result;
+    const r = await callAPI({ action: 'getData' });
+    if (r.ok) {
+      remoteData = r;
       renderFlavors();
       updateStats();
       setSyncStatus('ok', '同期済み');
     } else {
       setSyncStatus('err', 'エラー');
-      showToast('データ取得に失敗しました');
+      showToast('データ取得に失敗: ' + (r.error || ''));
     }
   } catch(e) {
     setSyncStatus('err', '接続失敗');
@@ -385,23 +374,19 @@ async function fetchData(showLoading) {
   }
 }
 
-// ---- 同期ステータス ----
 function setSyncStatus(state, label) {
-  const dot = document.getElementById('syncDot');
-  dot.className = 'sync-dot' + (state==='ok'?'': state==='loading'?' loading':' off');
+  document.getElementById('syncDot').className = 'sync-dot' + (state==='ok'?'':state==='loading'?' loading':' off');
   document.getElementById('syncLabel').textContent = label;
 }
 
-// ---- 日付切替 ----
+// ---- 日付・価格 ----
 function setDay(d) {
   currentDay = d;
-  document.getElementById('d1btn').className = 'day-btn' + (d===1?' active':'');
-  document.getElementById('d2btn').className = 'day-btn' + (d===2?' active':'');
-  renderFlavors();
-  updateStats();
+  document.getElementById('d1btn').className = 'day-btn'+(d===1?' active':'');
+  document.getElementById('d2btn').className = 'day-btn'+(d===2?' active':'');
+  renderFlavors(); updateStats();
 }
 
-// ---- 価格切替 ----
 function setPrice(p, el) {
   currentPrice = p;
   document.querySelectorAll('.price-tab').forEach(b => b.classList.remove('active'));
@@ -411,15 +396,12 @@ function setPrice(p, el) {
 
 // ---- フレーバー描画 ----
 function renderFlavors() {
-  const stock = remoteData ? remoteData.stock : {v:350, c:280, m:140};
+  const stock = remoteData ? remoteData.stock : {v:350,c:280,m:140};
   document.getElementById('flavorBtns').innerHTML = FLAVORS.map(f => `
     <button class="flavor-btn" onclick="addItem('${f.k}')" ${stock[f.k]<=0?'disabled':''}>
       <div class="flavor-left">
         <div class="flavor-icon ${f.iconClass}">${f.icon}</div>
-        <div>
-          <div class="flavor-name">${f.name}</div>
-          <div class="stock-text">残 ${stock[f.k]}本</div>
-        </div>
+        <div><div class="flavor-name">${f.name}</div><div class="stock-text">残 ${stock[f.k]}本</div></div>
       </div>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>`).join('');
@@ -427,7 +409,7 @@ function renderFlavors() {
 
 // ---- 注文操作 ----
 function addItem(k) {
-  const stock = remoteData ? remoteData.stock : {v:350, c:280, m:140};
+  const stock = remoteData ? remoteData.stock : {v:350,c:280,m:140};
   if (stock[k] <= 0) return;
   if (!order[k]) order[k] = {k, qty:0};
   order[k].qty++;
@@ -435,7 +417,7 @@ function addItem(k) {
 }
 
 function removeItem(k) {
-  if (order[k]) { order[k].qty--; if (order[k].qty <= 0) delete order[k]; }
+  if (order[k]) { order[k].qty--; if (order[k].qty<=0) delete order[k]; }
   renderOrder();
 }
 
@@ -446,15 +428,17 @@ function getTotal() {
 function renderOrder() {
   const el = document.getElementById('orderItems');
   const items = Object.values(order);
-  if (!items.length) {
+  const hasItems = items.length > 0;
+  if (!hasItems) {
     el.innerHTML = '<div class="order-empty">フレーバーを選んでください</div>';
     document.getElementById('totalDisp').textContent = '¥0';
     document.getElementById('chargeBtn').disabled = true;
-    calcChange(); return;
+    document.getElementById('deferBtn').disabled = true;
+    return;
   }
   let total = 0;
   el.innerHTML = items.map(i => {
-    const f = FLAVORS.find(f => f.k === i.k);
+    const f = FLAVORS.find(f=>f.k===i.k);
     const sub = i.qty * currentPrice; total += sub;
     return `<div class="order-item">
       <div class="order-item-left"><span>${f.icon}</span><span>${f.name}</span></div>
@@ -468,125 +452,184 @@ function renderOrder() {
   }).join('');
   document.getElementById('totalDisp').textContent = '¥' + total.toLocaleString();
   document.getElementById('chargeBtn').disabled = false;
-  calcChange();
+  document.getElementById('deferBtn').disabled = false;
 }
 
-function calcChange() {
-  const cash = parseInt(document.getElementById('cashIn').value) || 0;
-  const total = getTotal();
-  const el = document.getElementById('changeLbl');
-  if (total > 0 && cash >= total) {
-    el.textContent = 'お釣り: ¥' + (cash - total).toLocaleString();
-    el.style.color = 'var(--green)';
-  } else if (total > 0 && cash > 0 && cash < total) {
-    el.textContent = '不足: ¥' + (total - cash).toLocaleString();
-    el.style.color = 'var(--red)';
-  } else {
-    el.textContent = '';
-  }
-}
-
-// ---- モーダル ----
-function openModal() {
+// ---- 会計モーダル ----
+function openSaleModal() {
   const items = Object.values(order);
-  const total = getTotal();
-  const cash = parseInt(document.getElementById('cashIn').value) || 0;
-  document.getElementById('modalItems').textContent = items.map(i => {
-    return FLAVORS.find(f=>f.k===i.k).name + ' × ' + i.qty;
-  }).join('、');
-  document.getElementById('modalTotal').textContent = '¥' + total.toLocaleString();
-  document.getElementById('modalChange').textContent = (cash >= total && cash > 0)
-    ? `受取 ¥${cash.toLocaleString()} → お釣り ¥${(cash-total).toLocaleString()}`
-    : '現金のみ・釣り銭をご確認ください';
-  document.getElementById('modalConfirmBtn').disabled = false;
-  document.getElementById('modalOverlay').classList.add('show');
+  document.getElementById('saleModalItems').textContent = items.map(i => FLAVORS.find(f=>f.k===i.k).name + ' × ' + i.qty).join('、');
+  document.getElementById('saleModalTotal').textContent = '¥' + getTotal().toLocaleString();
+  document.getElementById('saleConfirmBtn').disabled = false;
+  document.getElementById('saleConfirmBtn').textContent = '確　定';
+  document.getElementById('saleModal').classList.add('show');
 }
 
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('show');
-}
-
-// ---- 会計確定 ----
 async function confirmSale() {
   if (isSaving) return;
   isSaving = true;
-  document.getElementById('modalConfirmBtn').disabled = true;
-  document.getElementById('modalConfirmBtn').textContent = '送信中...';
-
+  document.getElementById('saleConfirmBtn').disabled = true;
+  document.getElementById('saleConfirmBtn').textContent = '送信中...';
   const items = Object.values(order);
-  const total = getTotal();
-  const v = items.find(i=>i.k==='v')?.qty || 0;
-  const c = items.find(i=>i.k==='c')?.qty || 0;
-  const m = items.find(i=>i.k==='m')?.qty || 0;
-
+  const v = items.find(i=>i.k==='v')?.qty||0;
+  const c = items.find(i=>i.k==='c')?.qty||0;
+  const m = items.find(i=>i.k==='m')?.qty||0;
   try {
-    const result = await callAPIPost({
-      action: 'addSale',
-      day: currentDay,
-      v, c, m,
-      amount: total,
-      pricePerItem: currentPrice
-    });
-
-    if (result.ok) {
-      order = {};
-      document.getElementById('cashIn').value = '';
-      document.getElementById('changeLbl').textContent = '';
-      closeModal();
-      showToast('会計完了！');
-      await fetchData(false);
+    const r = await callAPIWithBody({ action:'addSale', day:currentDay, v, c, m, amount:getTotal(), pricePerItem:currentPrice });
+    if (r.ok) {
+      order = {}; closeAllModals(); showToast('会計完了！'); await fetchData();
     } else {
-      showToast('送信に失敗しました');
-      document.getElementById('modalConfirmBtn').disabled = false;
-      document.getElementById('modalConfirmBtn').textContent = '確　定';
+      showToast('送信失敗: ' + (r.error||''));
+      document.getElementById('saleConfirmBtn').disabled = false;
+      document.getElementById('saleConfirmBtn').textContent = '確　定';
     }
   } catch(e) {
     showToast('ネットワークエラー');
-    document.getElementById('modalConfirmBtn').disabled = false;
-    document.getElementById('modalConfirmBtn').textContent = '確　定';
+    document.getElementById('saleConfirmBtn').disabled = false;
+    document.getElementById('saleConfirmBtn').textContent = '確　定';
   }
-
   isSaving = false;
   renderOrder();
+}
+
+// ---- 後払いモーダル ----
+function openDeferModal() {
+  const items = Object.values(order);
+  document.getElementById('deferModalItems').textContent = items.map(i => FLAVORS.find(f=>f.k===i.k).name + ' × ' + i.qty).join('、');
+  document.getElementById('deferModalTotal').textContent = '¥' + getTotal().toLocaleString();
+  document.getElementById('deferNameInput').value = '';
+  document.getElementById('deferConfirmBtn').disabled = false;
+  document.getElementById('deferConfirmBtn').textContent = '登　録';
+  document.getElementById('deferModal').classList.add('show');
+  setTimeout(() => document.getElementById('deferNameInput').focus(), 300);
+}
+
+async function confirmDefer() {
+  const name = document.getElementById('deferNameInput').value.trim();
+  if (!name) { showToast('名前を入力してください'); return; }
+  if (isSaving) return;
+  isSaving = true;
+  document.getElementById('deferConfirmBtn').disabled = true;
+  document.getElementById('deferConfirmBtn').textContent = '登録中...';
+  const items = Object.values(order);
+  const v = items.find(i=>i.k==='v')?.qty||0;
+  const c = items.find(i=>i.k==='c')?.qty||0;
+  const m = items.find(i=>i.k==='m')?.qty||0;
+  try {
+    const r = await callAPIWithBody({ action:'addDeferred', day:currentDay, name, v, c, m, amount:getTotal() });
+    if (r.ok) {
+      order = {}; closeAllModals(); showToast(`${name}さんを後払い登録しました`); await fetchData();
+    } else {
+      showToast('登録失敗: ' + (r.error||''));
+      document.getElementById('deferConfirmBtn').disabled = false;
+      document.getElementById('deferConfirmBtn').textContent = '登　録';
+    }
+  } catch(e) {
+    showToast('ネットワークエラー');
+    document.getElementById('deferConfirmBtn').disabled = false;
+    document.getElementById('deferConfirmBtn').textContent = '登　録';
+  }
+  isSaving = false;
+  renderOrder();
+}
+
+// ---- 後払い操作 ----
+async function payDeferred(defId, name) {
+  if (!confirm(`${name}さんの後払いを回収済みにしますか？`)) return;
+  setSyncStatus('loading', '更新中...');
+  try {
+    const r = await callAPIWithBody({ action:'payDeferred', defId });
+    if (r.ok) { showToast('回収済みにしました'); await fetchData(); }
+    else showToast('失敗: ' + (r.error||''));
+  } catch(e) { showToast('ネットワークエラー'); setSyncStatus('err','接続失敗'); }
+}
+
+async function deleteDeferred(defId, name) {
+  if (!confirm(`${name}さんの後払いをキャンセルしますか？\n（在庫に戻します）`)) return;
+  setSyncStatus('loading', '更新中...');
+  try {
+    const r = await callAPIWithBody({ action:'deleteDeferred', defId });
+    if (r.ok) { showToast('キャンセルしました'); await fetchData(); }
+    else showToast('失敗: ' + (r.error||''));
+  } catch(e) { showToast('ネットワークエラー'); setSyncStatus('err','接続失敗'); }
+}
+
+// ---- 販売履歴削除 ----
+async function deleteSale(rowId) {
+  if (!confirm('この販売記録を削除しますか？\n（在庫に戻します）')) return;
+  setSyncStatus('loading', '更新中...');
+  try {
+    const r = await callAPIWithBody({ action:'deleteSale', rowId });
+    if (r.ok) { showToast('削除しました'); await fetchData(); }
+    else showToast('失敗: ' + (r.error||''));
+  } catch(e) { showToast('ネットワークエラー'); setSyncStatus('err','接続失敗'); }
 }
 
 // ---- 集計表示 ----
 function updateStats() {
   if (!remoteData) return;
-  const d = remoteData.sales[currentDay - 1];
-  const stock = remoteData.stock;
-  const remain = Object.values(stock).reduce((a,b) => a+b, 0);
+  const d = remoteData.sales[currentDay-1];
+  const remain = Object.values(remoteData.stock).reduce((a,b)=>a+b,0);
   const profit = d.revenue - (d.sold * COST);
 
   document.getElementById('sSold').textContent = d.sold + '本';
   document.getElementById('sRevenue').textContent = '¥' + d.revenue.toLocaleString();
   const pe = document.getElementById('sProfit');
-  pe.textContent = (profit >= 0 ? '+' : '') + '¥' + profit.toLocaleString();
-  pe.style.color = profit >= 0 ? 'var(--green)' : 'var(--red)';
+  pe.textContent = (profit>=0?'+':'') + '¥' + profit.toLocaleString();
+  pe.style.color = profit>=0 ? 'var(--green)' : 'var(--red)';
   document.getElementById('sRemain').textContent = remain + '本';
   document.getElementById('fV').textContent = d.v;
   document.getElementById('fC').textContent = d.c;
   document.getElementById('fM').textContent = d.m;
 
-  const logEl = document.getElementById('logList');
-  const logs = d.log.slice(0, 30);
-  logEl.innerHTML = logs.length
+  // 後払い一覧
+  const deferred = (remoteData.deferred||[]).filter(d => d.day === currentDay);
+  const deferEl = document.getElementById('deferList');
+  const badge = document.getElementById('deferBadge');
+  if (deferred.length > 0) {
+    badge.style.display = 'inline-flex';
+    badge.textContent = deferred.length;
+    deferEl.innerHTML = deferred.map(d => `
+      <div class="defer-item">
+        <div class="defer-info">
+          <div class="defer-name">${d.name}</div>
+          <div class="defer-detail">${d.ts} · ${d.items}</div>
+        </div>
+        <div class="defer-amount">¥${d.amount.toLocaleString()}</div>
+        <div class="defer-actions">
+          <button class="defer-pay-btn" onclick="payDeferred('${d.defId}','${d.name}')">回収</button>
+          <button class="defer-del-btn" onclick="deleteDeferred('${d.defId}','${d.name}')">✕</button>
+        </div>
+      </div>`).join('');
+  } else {
+    badge.style.display = 'none';
+    deferEl.innerHTML = '<div class="defer-empty">後払いはありません ✓</div>';
+  }
+
+  // 販売履歴
+  const logs = d.log.slice(0, 50);
+  document.getElementById('logList').innerHTML = logs.length
     ? logs.map(l => `<div class="log-item">
         <span class="log-time">${l.ts}</span>
         <span class="log-desc">${l.items}</span>
         <span class="log-price">¥${l.total.toLocaleString()}</span>
+        <button class="log-del" onclick="deleteSale('${l.rowId}')" title="削除">✕</button>
       </div>`).join('')
     : '<div style="padding:14px 0;text-align:center;font-size:13px;color:var(--text3)">まだ記録がありません</div>';
 }
 
 // ---- 画面切替 ----
 function showScreen(name) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
-  closeModal();
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('nav-' + name).classList.add('active');
-  if (name === 'stats') { fetchData(false); }
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen'+name.charAt(0).toUpperCase()+name.slice(1)).classList.add('active');
+  closeAllModals();
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('nav-'+name).classList.add('active');
+  if (name==='stats') fetchData();
+}
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('show'));
 }
 
 // ---- トースト ----
@@ -596,11 +639,11 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2500);
 }
 
-document.getElementById('modalOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) closeAllModals(); });
 });
 
 init();
